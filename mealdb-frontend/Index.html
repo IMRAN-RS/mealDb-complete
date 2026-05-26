@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore thousands of recipes — search, browse by category, get a random meal, and view full instructions with YouTube videos." />
+  <title>TheMealDB Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────── -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="TheMealDB Explorer home">
+        <span class="logo-icon" aria-hidden="true">🍽️</span>
+        <span class="logo-text">MealDB Explorer</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ── Hero / Search ───────────────────────────────────────── -->
+  <section class="hero" aria-label="Search meals">
+    <h1>Discover Your Next Favourite Meal</h1>
+    <p>Search thousands of recipes, browse by category, or let us surprise you.</p>
+
+    <!-- Search bar -->
+    <div class="search-bar" role="search">
+      <label for="search-input" class="sr-only">Search meals by name</label>
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search meals... e.g. Chicken, Pasta, Sushi"
+        autocomplete="off"
+        aria-label="Search meals by name"
+      />
+      <button class="btn-search" id="search-btn" aria-label="Search">
+        🔍 Search
+      </button>
+    </div>
+
+    <!-- Random meal button -->
+    <button class="btn-random" id="random-btn" aria-label="Show me a random meal">
+      🎲 I'm Feeling Hungry!
+    </button>
+  </section>
+
+  <!-- ── Main Content ─────────────────────────────────────────── -->
+  <main class="container" id="main-content">
+
+    <!-- Search Results (hidden until a search is performed) -->
+    <section class="results-section" id="results-section" aria-live="polite" aria-label="Search results">
+      <h2 class="section-heading" id="results-title">Results</h2>
+      <div class="results-grid" id="results-grid" role="list"></div>
+    </section>
+
+    <!-- Category Browser -->
+    <section class="categories-section" aria-label="Browse by category">
+      <h2 class="section-heading">
+        <span aria-hidden="true">🗂️</span> Browse by Category
+      </h2>
+      <div class="categories-grid" id="categories-grid" role="list"
+           aria-label="Meal categories"></div>
+    </section>
+
+  </main>
+
+  <!-- ── Recipe Detail Modal ─────────────────────────────────── -->
+  <div
+    class="modal-backdrop"
+    id="detail-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Recipe detail"
+    aria-hidden="true"
+  >
+    <div class="modal-inner" tabindex="-1">
+      <button class="modal-close-btn" id="modal-close" aria-label="Close recipe detail">
+        ✕
+      </button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- ── Loading Overlay ─────────────────────────────────────── -->
+  <div class="loader-overlay" id="loader" role="status" aria-label="Loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Loading…</p>
+  </div>
+
+  <!-- ── Toast Notification ──────────────────────────────────── -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <!-- ── Footer ──────────────────────────────────────────────── -->
+  <footer class="site-footer" role="contentinfo">
+    <p>
+      Powered by
+      <a href="https://www.themealdb.com" target="_blank" rel="noopener noreferrer">TheMealDB</a>
+      · Built for Finfactor Technologies Coding Challenge
+    </p>
+  </footer>
+
+  <!-- Screen-reader only utility class (in CSS via .sr-only) -->
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <!-- App entry point (ES module so api.js imports work) -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
